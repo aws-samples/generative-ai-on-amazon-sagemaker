@@ -59,7 +59,7 @@ Measured in `us-west-2`. The fine-tuned and untouched Qwen3-0.6B models ran on o
 
 ## Run the lab notebook
 
-Open `launch_training_0_6b.ipynb` in the sample folder. Three cells start GPU jobs. Each has a switch at the top:
+Open `launch_training_0_6b.ipynb` in the sample folder. Two cells start GPU jobs. Each has a switch at the top:
 
 | Switch | `True` starts | Time | Cost |
 |---|---|---|---|
