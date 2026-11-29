@@ -1,0 +1,42 @@
+[
+ {
+  "option": "Fine-tuned 0.6B (training job)",
+  "hosting": "self-hosted ml.g5.2xlarge",
+  "input_tokens_per_ticket": 72.0,
+  "output_tokens_per_ticket": 26.3,
+  "tickets_per_second": 19.1,
+  "tokens_per_second": 1877.8,
+  "cost_per_1m_tokens_usd_blended": 0.22,
+  "cost_per_1m_tickets_usd": 22.03
+ },
+ {
+  "option": "Base 0.6B",
+  "hosting": "self-hosted ml.g5.2xlarge",
+  "input_tokens_per_ticket": 97.0,
+  "output_tokens_per_ticket": 24.4,
+  "tickets_per_second": 20.3,
+  "tokens_per_second": 2463.9,
+  "cost_per_1m_tokens_usd_blended": 0.17,
+  "cost_per_1m_tickets_usd": 20.73
+ },
+ {
+  "option": "Base 0.6B + tools.json",
+  "hosting": "self-hosted ml.g5.2xlarge",
+  "input_tokens_per_ticket": 1462.0,
+  "output_tokens_per_ticket": 30.0,
+  "tickets_per_second": 5.3,
+  "tokens_per_second": 7907.7,
+  "cost_per_1m_tokens_usd_blended": 0.05,
+  "cost_per_1m_tickets_usd": 79.4
+ },
+ {
+  "option": "Base 0.6B + tools.json + policy",
+  "hosting": "self-hosted ml.g5.2xlarge",
+  "input_tokens_per_ticket": 2445.0,
+  "output_tokens_per_ticket": 26.7,
+  "tickets_per_second": 3.8,
+  "tokens_per_second": 9392.6,
+  "cost_per_1m_tokens_usd_blended": 0.04,
+  "cost_per_1m_tickets_usd": 110.75
+ }
+]

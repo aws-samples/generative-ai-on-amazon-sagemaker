@@ -1,0 +1,392 @@
+{
+ "model": "us.anthropic.claude-haiku-5-5",
+ "region": "us-west-2",
+ "tickets": 200,
+ "variants": {
+  "no_tools": {
+   "label": "Haiku 5.5",
+   "in_dist": {
+    "model": "Haiku 5.5",
+    "tool_accuracy_pct": 0.5,
+    "main_arg_accuracy_pct": 0.0,
+    "priority_accuracy_pct": 0.0,
+    "args_accuracy_pct": 0.0,
+    "args_accuracy_ci95": [
+     0.0,
+     0.0
+    ],
+    "tool_accuracy_ci95": [
+     0.0,
+     1.5
+    ],
+    "valid_json_pct": 100.0,
+    "schema_valid_pct": 0.0,
+    "p50_ms": 1250.3,
+    "p90_ms": 1812.1,
+    "avg_input_tokens": 134.9,
+    "avg_output_tokens": 121.1,
+    "wrong_answer_shape": 0,
+    "cost_per_1m_usd": 81.42,
+    "cost_per_1m_tokens_usd": 0.3181,
+    "ttft_ms": {
+     "mean": 995.19,
+     "p50": 902.73,
+     "p90": 1503.47,
+     "p99": 1701.45,
+     "n": 200
+    },
+    "ttft_first_answer_ms": {
+     "mean": 995.38,
+     "p50": 902.73,
+     "p90": 1504.93,
+     "p99": 1702.1,
+     "n": 200
+    },
+    "itl_ms_per_chunk": {
+     "mean": 17.43,
+     "p50": 0.26,
+     "p90": 105.95,
+     "p99": 194.02,
+     "n": 3784
+    },
+    "tpot_ms": {
+     "mean": 3.11,
+     "p50": 3.32,
+     "p90": 4.09,
+     "p99": 4.65,
+     "n": 200
+    },
+    "e2e_ms": {
+     "mean": 1336.21,
+     "p50": 1250.3,
+     "p90": 1807.05,
+     "p99": 2217.11,
+     "n": 200
+    }
+   },
+   "ood": {
+    "tool_accuracy_pct": 0.0,
+    "args_accuracy_pct": 0.0,
+    "args_accuracy_ci95": [
+     0.0,
+     0.0
+    ],
+    "tool_accuracy_ci95": [
+     0.0,
+     0.0
+    ],
+    "valid_json_pct": 100.0,
+    "schema_valid_pct": 0.0,
+    "wrong_answer_shape": 0
+   }
+  },
+  "tools_native_format": {
+   "label": "Haiku 5.5 + tools.json (native tools + format sentence)",
+   "in_dist": {
+    "model": "Haiku 5.5 + tools.json (native tools + format sentence)",
+    "tool_accuracy_pct": 72.5,
+    "main_arg_accuracy_pct": 53.0,
+    "priority_accuracy_pct": 47.5,
+    "args_accuracy_pct": 32.5,
+    "args_accuracy_ci95": [
+     26.0,
+     39.5
+    ],
+    "tool_accuracy_ci95": [
+     66.0,
+     79.0
+    ],
+    "valid_json_pct": 100.0,
+    "schema_valid_pct": 100.0,
+    "p50_ms": 1340.3,
+    "p90_ms": 1808.5,
+    "avg_input_tokens": 1931.9,
+    "avg_output_tokens": 115.2,
+    "wrong_answer_shape": 0,
+    "cost_per_1m_usd": 275.88,
+    "cost_per_1m_tokens_usd": 0.1348,
+    "ttft_ms": {
+     "mean": 1297.7,
+     "p50": 1300.42,
+     "p90": 1772.36,
+     "p99": 2330.81,
+     "n": 200
+    },
+    "ttft_first_answer_ms": {
+     "mean": 1298.28,
+     "p50": 1302.14,
+     "p90": 1773.52,
+     "p99": 2331.51,
+     "n": 200
+    },
+    "itl_ms_per_chunk": {
+     "mean": 7.59,
+     "p50": 0.25,
+     "p90": 19.79,
+     "p99": 111.63,
+     "n": 1258
+    },
+    "tpot_ms": {
+     "mean": 1.05,
+     "p50": 0.5,
+     "p90": 2.59,
+     "p99": 3.47,
+     "n": 200
+    },
+    "e2e_ms": {
+     "mean": 1356.93,
+     "p50": 1340.27,
+     "p90": 1807.44,
+     "p99": 2361.23,
+     "n": 200
+    }
+   },
+   "ood": {
+    "tool_accuracy_pct": 69.0,
+    "args_accuracy_pct": 28.5,
+    "args_accuracy_ci95": [
+     23.0,
+     34.5
+    ],
+    "tool_accuracy_ci95": [
+     62.5,
+     75.5
+    ],
+    "valid_json_pct": 100.0,
+    "schema_valid_pct": 100.0,
+    "wrong_answer_shape": 0
+   }
+  },
+  "tools_same_prompt": {
+   "label": "Haiku 5.5 + tools.json (same prompt as the 0.6B model)",
+   "in_dist": {
+    "model": "Haiku 5.5 + tools.json (same prompt as the 0.6B model)",
+    "tool_accuracy_pct": 79.5,
+    "main_arg_accuracy_pct": 57.5,
+    "priority_accuracy_pct": 52.0,
+    "args_accuracy_pct": 34.0,
+    "args_accuracy_ci95": [
+     27.5,
+     40.5
+    ],
+    "tool_accuracy_ci95": [
+     73.5,
+     84.5
+    ],
+    "valid_json_pct": 100.0,
+    "schema_valid_pct": 100.0,
+    "p50_ms": 1382.3,
+    "p90_ms": 1816.0,
+    "avg_input_tokens": 2177.9,
+    "avg_output_tokens": 123.9,
+    "wrong_answer_shape": 0,
+    "cost_per_1m_usd": 307.72,
+    "cost_per_1m_tokens_usd": 0.1337,
+    "ttft_ms": {
+     "mean": 1302.56,
+     "p50": 1357.78,
+     "p90": 1773.1,
+     "p99": 2152.79,
+     "n": 200
+    },
+    "ttft_first_answer_ms": {
+     "mean": 1303.25,
+     "p50": 1358.66,
+     "p90": 1773.98,
+     "p99": 2153.6,
+     "n": 200
+    },
+    "itl_ms_per_chunk": {
+     "mean": 6.57,
+     "p50": 0.25,
+     "p90": 8.6,
+     "p99": 99.39,
+     "n": 1298
+    },
+    "tpot_ms": {
+     "mean": 0.79,
+     "p50": 0.35,
+     "p90": 2.12,
+     "p99": 2.75,
+     "n": 200
+    },
+    "e2e_ms": {
+     "mean": 1356.9,
+     "p50": 1382.31,
+     "p90": 1791.31,
+     "p99": 2170.8,
+     "n": 200
+    }
+   },
+   "ood": {
+    "tool_accuracy_pct": 72.5,
+    "args_accuracy_pct": 31.5,
+    "args_accuracy_ci95": [
+     25.0,
+     38.0
+    ],
+    "tool_accuracy_ci95": [
+     66.0,
+     78.5
+    ],
+    "valid_json_pct": 99.5,
+    "schema_valid_pct": 99.5,
+    "wrong_answer_shape": 1
+   }
+  },
+  "policy_native": {
+   "label": "Haiku 5.5 + tools.json + policy (native tools)",
+   "in_dist": {
+    "model": "Haiku 5.5 + tools.json + policy (native tools)",
+    "tool_accuracy_pct": 96.0,
+    "main_arg_accuracy_pct": 91.5,
+    "priority_accuracy_pct": 94.0,
+    "args_accuracy_pct": 90.5,
+    "args_accuracy_ci95": [
+     86.5,
+     94.5
+    ],
+    "tool_accuracy_ci95": [
+     93.0,
+     98.5
+    ],
+    "valid_json_pct": 100.0,
+    "schema_valid_pct": 100.0,
+    "p50_ms": 1360.7,
+    "p90_ms": 1985.4,
+    "avg_input_tokens": 3483.9,
+    "avg_output_tokens": 126.6,
+    "wrong_answer_shape": 0,
+    "cost_per_1m_usd": 452.85,
+    "cost_per_1m_tokens_usd": 0.1254,
+    "ttft_ms": {
+     "mean": 1385.85,
+     "p50": 1294.05,
+     "p90": 1929.37,
+     "p99": 2454.4,
+     "n": 200
+    },
+    "ttft_first_answer_ms": {
+     "mean": 1386.77,
+     "p50": 1295.17,
+     "p90": 1930.7,
+     "p99": 2455.5,
+     "n": 200
+    },
+    "itl_ms_per_chunk": {
+     "mean": 4.78,
+     "p50": 0.29,
+     "p90": 1.14,
+     "p99": 90.18,
+     "n": 1342
+    },
+    "tpot_ms": {
+     "mean": 0.5,
+     "p50": 0.17,
+     "p90": 1.57,
+     "p99": 2.87,
+     "n": 200
+    },
+    "e2e_ms": {
+     "mean": 1429.39,
+     "p50": 1360.65,
+     "p90": 1978.74,
+     "p99": 2459.31,
+     "n": 200
+    }
+   },
+   "ood": {
+    "tool_accuracy_pct": 94.0,
+    "args_accuracy_pct": 87.5,
+    "args_accuracy_ci95": [
+     83.0,
+     92.0
+    ],
+    "tool_accuracy_ci95": [
+     90.5,
+     97.0
+    ],
+    "valid_json_pct": 100.0,
+    "schema_valid_pct": 100.0,
+    "wrong_answer_shape": 0
+   }
+  },
+  "policy_same_prompt": {
+   "label": "Haiku 5.5 + tools.json + policy (same prompt as the 0.6B model)",
+   "in_dist": {
+    "model": "Haiku 5.5 + tools.json + policy (same prompt as the 0.6B model)",
+    "tool_accuracy_pct": 97.0,
+    "main_arg_accuracy_pct": 94.0,
+    "priority_accuracy_pct": 95.5,
+    "args_accuracy_pct": 93.0,
+    "args_accuracy_ci95": [
+     89.5,
+     96.0
+    ],
+    "tool_accuracy_ci95": [
+     94.5,
+     99.0
+    ],
+    "valid_json_pct": 100.0,
+    "schema_valid_pct": 100.0,
+    "p50_ms": 1216.3,
+    "p90_ms": 1749.6,
+    "avg_input_tokens": 3767.9,
+    "avg_output_tokens": 106.3,
+    "wrong_answer_shape": 0,
+    "cost_per_1m_usd": 472.94,
+    "cost_per_1m_tokens_usd": 0.1221,
+    "ttft_ms": {
+     "mean": 1227.78,
+     "p50": 1183.87,
+     "p90": 1659.78,
+     "p99": 2639.62,
+     "n": 200
+    },
+    "ttft_first_answer_ms": {
+     "mean": 1229.04,
+     "p50": 1185.82,
+     "p90": 1660.77,
+     "p99": 2640.62,
+     "n": 200
+    },
+    "itl_ms_per_chunk": {
+     "mean": 6.56,
+     "p50": 0.24,
+     "p90": 24.11,
+     "p99": 88.61,
+     "n": 1151
+    },
+    "tpot_ms": {
+     "mean": 0.83,
+     "p50": 0.45,
+     "p90": 2.14,
+     "p99": 2.97,
+     "n": 200
+    },
+    "e2e_ms": {
+     "mean": 1276.07,
+     "p50": 1216.28,
+     "p90": 1747.02,
+     "p99": 2723.17,
+     "n": 200
+    }
+   },
+   "ood": {
+    "tool_accuracy_pct": 93.0,
+    "args_accuracy_pct": 89.0,
+    "args_accuracy_ci95": [
+     84.5,
+     93.0
+    ],
+    "tool_accuracy_ci95": [
+     89.5,
+     96.0
+    ],
+    "valid_json_pct": 99.5,
+    "schema_valid_pct": 99.5,
+    "wrong_answer_shape": 1
+   }
+  }
+ }
+}
