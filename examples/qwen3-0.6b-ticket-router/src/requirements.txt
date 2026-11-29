@@ -1,0 +1,8 @@
+# SFT training dependencies (train.py). torch comes from the PyTorch training image.
+# Pinned to the versions the 0.6B run used for training and scoring, so both jobs load the model the same way.
+transformers==5.17.0
+trl==1.14.0
+peft==0.21.0
+datasets==5.0.1
+accelerate==1.15.0
+bitsandbytes>=0.45.0

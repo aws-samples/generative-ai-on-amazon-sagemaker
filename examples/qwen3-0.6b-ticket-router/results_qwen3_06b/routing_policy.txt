@@ -1,0 +1,56 @@
+Routing policy. Label every ticket exactly by these rules.
+
+Customer intent -> tool, category argument, default priority:
+- get invoice -> route_to_billing, issue_type=invoice_question, priority low
+- check invoice -> route_to_billing, issue_type=invoice_question, priority low
+- get refund -> route_to_billing, issue_type=refund_request, priority medium
+- track refund -> route_to_billing, issue_type=refund_request, priority medium
+- check refund policy -> route_to_billing, issue_type=refund_request, priority low
+- payment issue -> route_to_billing, issue_type=payment_failed, priority high
+- check payment methods -> route_to_billing, issue_type=other, priority low
+- cancel order -> route_to_returns, issue_type=cancel_order, priority high
+- change order -> route_to_returns, issue_type=exchange, priority medium
+- complaint -> route_to_feedback, sentiment=complaint, priority see complaint rule
+- review -> route_to_feedback, sentiment=praise, priority low
+- delivery options -> route_to_shipping, issue_type=change_shipping, priority low
+- delivery period -> route_to_shipping, issue_type=tracking_request, priority low
+- track order -> route_to_shipping, issue_type=tracking_request, priority medium
+- change shipping address -> route_to_shipping, issue_type=wrong_address, priority medium
+- set up shipping address -> route_to_shipping, issue_type=other, priority low
+- recover password -> route_to_account_security, issue_type=password_reset, priority high
+- registration problems -> route_to_account_security, issue_type=account_locked, priority high
+- switch account -> route_to_account_management, issue_type=update_profile, priority low
+- edit account -> route_to_account_management, issue_type=update_profile, priority low
+- delete account -> route_to_account_management, issue_type=cancel_service, priority medium
+- create account -> route_to_account_management, issue_type=general_inquiry, priority low
+- newsletter subscription -> route_to_account_management, issue_type=add_service, priority low
+- contact customer service -> escalate_to_human, reason=ambiguous, priority medium
+- contact human agent -> escalate_to_human, reason=ambiguous, priority medium
+- place order -> route_to_sales, interest=new_purchase, priority medium
+- check cancellation fee -> route_to_billing, issue_type=other, priority low
+
+Priority:
+- 'urgent' if the ticket matches this case-insensitive regex: \b(urgent|asap|immediately|emergency|right now|charged twice|double charged|fraud|unauthori[sz]ed|locked out|can't (log|access))\b
+- otherwise the default priority for the intent above.
+- complaints: 'urgent' by the rule above, else 'high' if the ticket matches \b(not working|broken|failed|error|delay|late|missing|lost|wrong)\b, else 'medium'.
+
+order_id: only for route_to_billing, route_to_shipping and route_to_returns. It is the first match of the regex #?\b(\d{4,8})\b (digits only, no '#'). If there is no match, leave order_id out.
+Use only the arguments above; don't add others.
+
+Examples:
+Ticket: need assistance to notify of an issue with sign-up
+Tool call: {"tool": "route_to_account_security", "args": {"issue_type": "account_locked", "priority": "high"}}
+Ticket: I need to check the payment modalities, can you help me?
+Tool call: {"tool": "route_to_billing", "args": {"issue_type": "other", "priority": "low"}}
+Ticket: i want help correcting purchase {{Order Number}}
+Tool call: {"tool": "route_to_returns", "args": {"issue_type": "exchange", "priority": "medium"}}
+Ticket: want help to talk to someone
+Tool call: {"tool": "escalate_to_human", "args": {"reason": "ambiguous", "priority": "medium"}}
+Ticket: modifying info on freemium account
+Tool call: {"tool": "route_to_account_management", "args": {"issue_type": "update_profile", "priority": "low"}}
+Ticket: i need help to lodge a customer claim agaisnt ur business
+Tool call: {"tool": "route_to_feedback", "args": {"sentiment": "complaint", "priority": "medium"}}
+Ticket: want supports trying to edit my address
+Tool call: {"tool": "route_to_shipping", "args": {"issue_type": "wrong_address", "priority": "medium"}}
+Ticket: assistance earning an item
+Tool call: {"tool": "route_to_sales", "args": {"interest": "new_purchase", "priority": "medium"}}
