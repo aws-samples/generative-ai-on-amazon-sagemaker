@@ -19,7 +19,7 @@ DATASET_PREFIX = "contractnli-nda-review"
 
 # Where notebook 1 writes the JSONL splits and notebook 2 reads them from, as Training job
 # channels.
-DATA_PREFIX = f"datasets/{DATASET_PREFIX}"
+DATA_PREFIX = f"datasets/{DATASET_PREFIX}-training-jobs"
 
 # Base name for the training job. SageMaker appends a timestamp, so the job that runs is
 # `<TRAIN_JOB_PREFIX>-<timestamp>` and its artifacts land under
