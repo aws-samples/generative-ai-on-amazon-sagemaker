@@ -52,7 +52,7 @@ Before live judging, inspect the utility's rubric and dataset builder: the judge
 - Endpoint quota of 1 for the endpoint instance pools: `ml.g7.2xlarge`, `ml.g5.xlarge`, `ml.g6.xlarge`, `ml.g6.2xlarge` and `ml.g6e.xlarge`.
 - MLflow App permissions as described in [MLflow setup](../README.md#monitor-training-and-mlflow). `MLFLOW_APP_ARN` is optional and always wins. If empty, notebook 2 first reuses the uniquely matching tagged stack app, ahead of any named duplicate. Only if none matches does it reuse `MLFLOW_APP_NAME` in the current account/Region or create it. Ambiguity stops setup; pending apps are waited for. Creation uses the notebook execution role and bucket's `mlflow-artifacts` prefix unless overridden by `MLFLOW_ROLE_ARN` and `MLFLOW_ARTIFACT_STORE_URI`. No domain/tracking server is required and no defaults are changed. Notebook 2 prints the app ARN, link and experiment; metrics appear after training startup.
 - For `RUN_JUDGE_EVAL = True`: Bedrock access to the
-  `us.anthropic.claude-opus-4-5-20251101-v1:0` inference profile, and an execution role that
+  `global.anthropic.claude-opus-4-5-20251101-v1:0` inference profile, and an execution role that
   trusts `bedrock.amazonaws.com` and allows `bedrock:CreateEvaluationJob`, `GetEvaluationJob`,
   `ListEvaluationJobs`, `StopEvaluationJob` and `bedrock:InvokeModel`.
 
