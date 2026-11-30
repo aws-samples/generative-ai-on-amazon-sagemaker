@@ -1,0 +1,104 @@
+{
+  "description": "Tool/function schema for the customer support ticket router. The fine-tuned model reads an incoming ticket (subject + body) and emits exactly one tool call routing it to the correct downstream handler with structured arguments.",
+  "tools": [
+    {
+      "name": "route_to_billing",
+      "description": "Route billing, payment, invoice, refund, or charge disputes to the Billing team.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "issue_type": {"type": "string", "enum": ["duplicate_charge", "refund_request", "invoice_question", "payment_failed", "subscription_change", "other"]},
+          "order_id": {"type": ["string", "null"], "description": "Order or invoice ID if present in the ticket, else null."},
+          "priority": {"type": "string", "enum": ["low", "medium", "high", "urgent"]}
+        },
+        "required": ["issue_type", "priority"]
+      }
+    },
+    {
+      "name": "route_to_shipping",
+      "description": "Route delivery, tracking, shipping-delay, and address-change requests to the Shipping/Logistics team.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "issue_type": {"type": "string", "enum": ["delivery_delay", "tracking_request", "wrong_address", "lost_package", "change_shipping", "other"]},
+          "order_id": {"type": ["string", "null"]},
+          "priority": {"type": "string", "enum": ["low", "medium", "high", "urgent"]}
+        },
+        "required": ["issue_type", "priority"]
+      }
+    },
+    {
+      "name": "route_to_returns",
+      "description": "Route return, exchange, warranty, and cancellation requests to the Returns team.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "issue_type": {"type": "string", "enum": ["return_request", "exchange", "warranty_claim", "cancel_order", "other"]},
+          "order_id": {"type": ["string", "null"]},
+          "priority": {"type": "string", "enum": ["low", "medium", "high", "urgent"]}
+        },
+        "required": ["issue_type", "priority"]
+      }
+    },
+    {
+      "name": "route_to_account_security",
+      "description": "Route account access, password, login-security, fraud, and privacy/data requests to the Account Security team.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "issue_type": {"type": "string", "enum": ["password_reset", "account_locked", "suspected_fraud", "data_privacy", "unauthorized_access", "other"]},
+          "priority": {"type": "string", "enum": ["low", "medium", "high", "urgent"]}
+        },
+        "required": ["issue_type", "priority"]
+      }
+    },
+    {
+      "name": "route_to_account_management",
+      "description": "Route profile updates, subscription/plan management, and general account administration to Account Management.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "issue_type": {"type": "string", "enum": ["update_profile", "change_plan", "add_service", "cancel_service", "general_inquiry", "other"]},
+          "priority": {"type": "string", "enum": ["low", "medium", "high", "urgent"]}
+        },
+        "required": ["issue_type", "priority"]
+      }
+    },
+    {
+      "name": "route_to_sales",
+      "description": "Route pre-sales questions, product info, upgrades, and new-purchase intent to the Sales team.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "interest": {"type": "string", "enum": ["product_info", "pricing", "upgrade", "new_purchase", "demo_request", "other"]},
+          "priority": {"type": "string", "enum": ["low", "medium", "high", "urgent"]}
+        },
+        "required": ["interest", "priority"]
+      }
+    },
+    {
+      "name": "route_to_feedback",
+      "description": "Route complaints, praise, and product feedback/suggestions to the Customer Feedback team.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "sentiment": {"type": "string", "enum": ["complaint", "praise", "suggestion", "neutral"]},
+          "priority": {"type": "string", "enum": ["low", "medium", "high", "urgent"]}
+        },
+        "required": ["sentiment", "priority"]
+      }
+    },
+    {
+      "name": "escalate_to_human",
+      "description": "Escalate to a senior human agent when the ticket is ambiguous, spans multiple domains, is highly sensitive, or the correct route is unclear.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "reason": {"type": "string", "enum": ["ambiguous", "multi_domain", "sensitive", "vip_customer", "other"]},
+          "priority": {"type": "string", "enum": ["low", "medium", "high", "urgent"]}
+        },
+        "required": ["reason", "priority"]
+      }
+    }
+  ]
+}

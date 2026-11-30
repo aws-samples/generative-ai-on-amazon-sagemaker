@@ -1,0 +1,8 @@
+# Evaluation dependencies (evaluate.py). Pinned to the versions the training
+# job installed, so the saved model and tokenizer load as trained.
+# torch comes from the PyTorch training image on SageMaker; for a local run,
+# install it separately (CPU or CUDA wheel).
+transformers==5.17.0
+accelerate==1.15.0
+boto3
+peft==0.21.0

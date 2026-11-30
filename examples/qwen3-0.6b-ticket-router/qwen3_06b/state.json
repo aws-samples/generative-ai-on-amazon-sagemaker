@@ -1,0 +1,107 @@
+{
+  "sft": {
+    "job": "ticket-router-q06-sft-2026-11-18-03-11-51-068",
+    "status": "Completed",
+    "model": "s3://sagemaker-us-west-2-<account-id>/ticket-router-demo/ticket-router-q06-sft-output/ticket-router-q06-sft-2026-11-18-03-11-51-068/output/model.tar.gz",
+    "billable_seconds": 815,
+    "training_seconds": 815,
+    "created": "2026-11-17 21:11:58.225000-06:00",
+    "end": "2026-11-17 21:46:10.835000-06:00",
+    "transitions": [
+      {
+        "status": "Starting",
+        "seconds": 1.9
+      },
+      {
+        "status": "Pending",
+        "seconds": 1235.1
+      },
+      {
+        "status": "Downloading",
+        "seconds": 10.5
+      },
+      {
+        "status": "Training",
+        "seconds": 777.7
+      },
+      {
+        "status": "Uploading",
+        "seconds": 27.4
+      },
+      {
+        "status": "Completed",
+        "seconds": 0.0
+      }
+    ]
+  },
+  "eval_in_dist": {
+    "job": "ticket-router-q06-eval-2026-11-18-03-55-30-729",
+    "status": "Completed",
+    "model": "s3://sagemaker-us-west-2-<account-id>/ticket-router-demo/ticket-router-q06-eval-output/ticket-router-q06-eval-2026-11-18-03-55-30-729/output/model.tar.gz",
+    "billable_seconds": 997,
+    "training_seconds": 997,
+    "created": "2026-11-17 21:55:37.291000-06:00",
+    "end": "2026-11-17 22:13:08.228000-06:00",
+    "transitions": [
+      {
+        "status": "Starting",
+        "seconds": 0.2
+      },
+      {
+        "status": "Pending",
+        "seconds": 54.4
+      },
+      {
+        "status": "Downloading",
+        "seconds": 30.6
+      },
+      {
+        "status": "Training",
+        "seconds": 953.4
+      },
+      {
+        "status": "Uploading",
+        "seconds": 12.4
+      },
+      {
+        "status": "Completed",
+        "seconds": 0.0
+      }
+    ],
+    "results_dir": "results_qwen3_06b"
+  },
+  "eval_ood": {
+    "job": "ticket-router-q06-eval-ood-2026-11-18-04-26-27-233",
+    "status": "Completed",
+    "billable_seconds": 1154,
+    "training_seconds": 1154,
+    "transitions": [
+      {
+        "status": "Starting",
+        "seconds": 6.8
+      },
+      {
+        "status": "Pending",
+        "seconds": 1269.1
+      },
+      {
+        "status": "Downloading",
+        "seconds": 30.7
+      },
+      {
+        "status": "Training",
+        "seconds": 1115.9
+      },
+      {
+        "status": "Uploading",
+        "seconds": 7.4
+      },
+      {
+        "status": "Completed",
+        "seconds": 0.0
+      }
+    ],
+    "results_dir": "results_qwen3_06b/ood"
+  },
+  "ALL_DONE": true
+}
