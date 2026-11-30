@@ -115,6 +115,22 @@ def load_baseline(filename, directory="baselines"):
     with open(pathlib.Path(directory) / filename) as stream:
         return json.load(stream)
 
+def _literal_dict(text):
+    """Parse the string form of a dict, keeping the entries whose values are Python literals.
+
+    The evaluation harness writes some built-in metrics, for example `bleu`, as object
+    representations that `ast.literal_eval` cannot read. Those entries are skipped.
+    """
+    node = ast.parse(text, mode="eval").body
+    parsed = {}
+    for key, value in zip(node.keys, node.values):
+        try:
+            parsed[ast.literal_eval(key)] = ast.literal_eval(value)
+        except ValueError:
+            continue
+    return parsed
+
+
 def grouped_bars(ax, labels, series, colours, ylabel):
     """Grouped bar chart: one group per label, one bar per named series."""
     positions = np.arange(len(labels))
@@ -609,10 +625,10 @@ class EvaluationResults:
             return None
         rows = []
         for raw in frame["metrics"]:
-            entry = ast.literal_eval(raw) if isinstance(raw, str) else dict(raw)
+            entry = _literal_dict(raw) if isinstance(raw, str) else dict(raw)
             nested = entry.pop("custom_lambda_metric", None)
             if isinstance(nested, str):
-                nested = ast.literal_eval(nested)
+                nested = _literal_dict(nested)
             if isinstance(nested, dict):
                 entry.update(nested)
             rows.append(entry)
