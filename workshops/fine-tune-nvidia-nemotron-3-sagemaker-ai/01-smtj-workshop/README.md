@@ -41,7 +41,7 @@ The evaluation notebook imports [evaluation_utils.py](https://github.com/aws-sam
 
 `contradiction_correct` is the mean per-contract fraction of gold contradictions predicted correctly, including zero for contracts with none, not F1. Evidence F1 is averaged per contract. `json_valid` means tolerant object extraction, not complete checklist/schema validation. Reference tables are historical; neither switch regenerates the base/frontier statistical baselines. Live quality and judge results remain in memory, with judge inputs/results in S3; there is no automatic local results export.
 
-`RUN_ENDPOINT_EVAL` defaults to `True` and `RUN_JUDGE_EVAL` to `False`. `RUN_PERFORMANCE_BENCHMARK` also defaults to `False` and uses the separate streaming helper; cost calculations require a user-supplied regional SageMaker rate. Setup still accesses AWS. Cleanup is unguarded by these switches and attempts hosting deletion even in reference-only mode; inspect it before Run All.
+`RUN_ENDPOINT_EVAL` defaults to `True` and `RUN_JUDGE_EVAL` to `False`. `RUN_PERFORMANCE_BENCHMARK` defaults to `True`, needs the running endpoint and uses the separate streaming helper; the cost cell uses the `ml.g7.2xlarge` rate. Setup still accesses AWS. Cleanup is unguarded by these switches and attempts hosting deletion even in reference-only mode; inspect it before Run All.
 
 Before live judging, inspect the utility's rubric and dataset builder: the judge input currently omits the system checklist, and the carve-out rubric has conflicting silence/exception wording. Judge means exclude null scores; the table reports coverage but the chart does not. Retain raw output IDs for paired comparisons.
 
