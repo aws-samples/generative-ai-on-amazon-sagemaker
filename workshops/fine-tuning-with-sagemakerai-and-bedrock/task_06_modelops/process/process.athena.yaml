@@ -1,0 +1,36 @@
+# Metadata
+job_name: abalone-athena-processing
+
+# Data input
+raw_data_athena_query: >-
+  SELECT sex, length, diameter, height, whole_weight, shucked_weight,
+  viscera_weight, shell_weight, rings
+  FROM "default"."abalone"
+raw_data_athena_database: default
+raw_data_athena_catalog: AwsDataCatalog
+raw_data_athena_output_s3_path: "s3://<YOUR S3 BUCKET>/abalone-athena-processing/athena"
+raw_data_athena_output_format: PARQUET
+raw_data_athena_work_group: sagemaker-processing
+# Data output
+train_data_output_s3_path: "s3://<YOUR S3 BUCKET>/abalone-athena-processing/train"
+validation_data_output_s3_path: "s3://<YOUR S3 BUCKET>/abalone-athena-processing/validation"
+test_data_output_s3_path: "s3://<YOUR S3 BUCKET>/abalone-athena-processing/test"
+
+# Code
+source_code_dir: ./process/abalone
+source_code_entry_point_command: python abalone_process.py
+
+# Compute
+image_uri: <YOUR IMAGE URI>
+instance_type: ml.m5.2xlarge
+instance_count: 1
+instance_volume_size: 30
+keep_alive_hours: 1
+max_runtime_hours: 1
+
+# Experiment tracking
+mlflow_arn: "<YOUR MLFLOW APP ARN>"
+mlflow_experiment_name: abalone-experiment
+
+# Permissions
+sagemaker_execution_role: "<YOUR SAGEMAKER EXECUTION ROLE>"

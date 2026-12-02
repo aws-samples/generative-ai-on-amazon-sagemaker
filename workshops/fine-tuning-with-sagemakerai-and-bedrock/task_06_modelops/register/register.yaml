@@ -1,0 +1,21 @@
+# Model source
+training_job_name: "<YOUR TRAINING JOB NAME>"
+
+inference_image_uri: <YOUR IMAGE URI>
+# Handler training bundled into model.tar.gz at code/<entry_script>
+entry_script: inference.py
+
+model_name: AbaloneRandomForestModel
+model_description: Abalone Random Forest model
+model_package_group_name: abalone-model-package-group
+model_status: PendingManualApproval
+
+# Inference specs
+inference_instances:
+  - ml.m5.2xlarge
+
+# Experiment tracking
+mlflow_arn: "<YOUR MLFLOW APP ARN>"
+mlflow_experiment_name: abalone-experiment
+
+sagemaker_execution_role: "<YOUR SAGEMAKER EXECUTION ROLE>"

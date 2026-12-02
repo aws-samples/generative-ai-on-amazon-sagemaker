@@ -1,0 +1,15 @@
+[project]
+name = "aim348-reinvent2026"
+version = "0.1.0"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "python-dotenv>=1.0",
+    "sagemaker>=3.21",
+    "amazon-sagemaker-sql-magic>=0.2.0",
+]
+
+[dependency-groups]
+dev = [
+    "flake8>=7.0.0,<8.0.0",
+    "ipykernel>=7.3.0,<8.0.0",
+]
