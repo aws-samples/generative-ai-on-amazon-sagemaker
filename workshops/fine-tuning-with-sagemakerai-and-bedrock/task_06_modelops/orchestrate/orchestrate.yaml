@@ -1,0 +1,21 @@
+pipeline_name: RandomForestPipeline
+pipeline_description: My Random Forest Pipeline
+# pipeline_definition:
+#   A:
+#     - B
+#     - C
+#   B:
+#     - D
+#   C:
+#     - D
+pipeline_definition:
+  "process.athena.yaml":
+    - "train.randomforest.yaml"
+  "train.randomforest.yaml":
+    - "register.yaml"
+
+lambda_mlflow_image_uri: "<YOUR LAMBDA IMAGE URI>"
+
+# Permissions
+lambda_execution_role: "<YOUR LAMBDA EXECUTION ROLE>"
+sagemaker_execution_role: "<YOUR SAGEMAKER EXECUTION ROLE>"

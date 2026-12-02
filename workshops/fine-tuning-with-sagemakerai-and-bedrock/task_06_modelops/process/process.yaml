@@ -1,0 +1,27 @@
+# Metadata
+job_name: abalone-processing
+
+# Data
+raw_data_s3_path: "s3://<YOUR S3 BUCKET>/data/abalone.csv"
+train_data_output_s3_path: "s3://<YOUR S3 BUCKET>/abalone-processing/train"
+validation_data_output_s3_path: "s3://<YOUR S3 BUCKET>/abalone-processing/validation"
+test_data_output_s3_path: "s3://<YOUR S3 BUCKET>/abalone-processing/test"
+
+# Code
+source_code_dir: ./process/abalone
+source_code_entry_point_command: python abalone_process.py
+
+# Compute
+image_uri: <YOUR IMAGE URI>
+instance_type: ml.m5.2xlarge
+instance_count: 1
+instance_volume_size: 30
+keep_alive_hours: 1
+max_runtime_hours: 1
+
+# Experiment tracking
+mlflow_arn: "<YOUR MLFLOW APP ARN>"
+mlflow_experiment_name: abalone-experiment
+
+# Permissions
+sagemaker_execution_role: "<YOUR SAGEMAKER EXECUTION ROLE>"

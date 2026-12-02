@@ -1,0 +1,26 @@
+# Metadata
+job_name: random-forest-training
+
+# Data
+training_data_s3_path: "s3://<YOUR S3 BUCKET>/abalone-athena-processing/train"
+validation_data_s3_path: "s3://<YOUR S3 BUCKET>/abalone-athena-processing/validation"
+model_output_s3_path: "s3://<YOUR S3 BUCKET>/abalone-random-forest/model-output"
+
+# Code
+source_code_dir: ./train/random_forest
+source_code_entry_point_command: python random_forest.py --n_jobs 4 --max_depth 6 --n_estimators 120 --min_samples_leaf 20 --max_features 0.5
+
+# Compute
+image_uri: <YOUR IMAGE URI>
+instance_type: ml.m5.2xlarge
+instance_count: 1
+instance_volume_size: 30
+keep_alive_hours: 1
+max_runtime_hours: 1
+
+# Experiment tracking
+mlflow_arn: "<YOUR MLFLOW APP ARN>"
+mlflow_experiment_name: abalone-experiment
+
+# Permissions
+sagemaker_execution_role: "<YOUR SAGEMAKER EXECUTION ROLE>"
