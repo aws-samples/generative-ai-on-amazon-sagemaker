@@ -1,0 +1,9 @@
+pragma_config.json
+runs/
+data/
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+*.pyc
+.DS_Store
+._*

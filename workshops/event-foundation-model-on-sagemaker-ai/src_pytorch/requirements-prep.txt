@@ -1,0 +1,4 @@
+pyarrow>=14
+pandas>=2
+numpy
+sagemaker>=3.33,<4     # @remote (v3) needs sagemaker.core inside the job
