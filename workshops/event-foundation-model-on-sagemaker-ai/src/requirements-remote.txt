@@ -1,0 +1,7 @@
+pragmatiq[train]==1.1.0
+mlflow>=3.16,<3.17   # same version as the SageMaker MLflow App (3.16)
+tokenizers>=0.15,<1.0   # tokenizers 1.0 removed `trainers` (breaks pragmatiq 1.1.0)
+sagemaker-mlflow==0.7.0
+psutil
+nvidia-ml-py
+sagemaker>=3.33,<4     # the DLC ships SDK v2; @remote (v3) needs sagemaker.core inside the job

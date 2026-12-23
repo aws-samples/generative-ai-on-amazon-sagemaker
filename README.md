@@ -70,6 +70,14 @@ This repository provides comprehensive resources for working with generative AI 
 - Fine-tune Qwen3.5-4B with serverless SFT, then SFT followed by RLVR
 - Deploy LoRA adapters on inference components next to the base model, try them in a Streamlit demo, and compare models by problem type
 
+#### [Event Foundation Model on SageMaker AI](./workshops/event-foundation-model-on-sagemaker-ai/)
+
+- Pre-train a transformer foundation model from scratch on sequences of synthetic transactional events, using the open-source pragmatiq library
+- Train on GPU with the `@remote` decorator and warm pools, and scale from 1 to N nodes with `ModelTrainer` and Torchrun (DDP)
+- Inject a failure mid-training and resume from checkpoint into the same MLflow run
+- Track, compare and register models with SageMaker MLflow Apps and the SageMaker Model Registry
+- Optionally repeat the workflow with a plain PyTorch encoder and DDP
+
 ## Getting Started
 
 1. Clone this repository
